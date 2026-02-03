@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reliable UDP - Selective Repeat Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Reliable UDP Protocol Visualizer</h1>
+            <div class="subtitle">Selective Repeat ARQ - Real-time Visualization</div>
+        </header>
+
+        <div class="main-grid">
+            <!-- Sender Panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    📤 Sender
+                </div>
+                
+                <div class="window-container">
+                    <div class="window-label">Sending Window (Base: <span id="sender-base">0</span>, Next: <span id="sender-next">0</span>)</div>
+                    <div class="window" id="sender-window"></div>
+                </div>
+
+                <div class="window-container">
+                    <div class="window-label">Unacknowledged Packets</div>
+                    <div class="window" id="unacked-packets"></div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-item">
+                        <strong>Window Size:</strong> <span id="window-size-display">8</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Status:</strong> <span id="sender-status">Ready</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Receiver Panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    📥 Receiver
+                </div>
+                
+                <div class="window-container">
+                    <div class="window-label">Receiving Window (Expected: <span id="receiver-expected">0</span>)</div>
+                    <div class="window" id="receiver-window"></div>
+                </div>
+
+                <div class="window-container">
+                    <div class="window-label">Out-of-Order Buffer</div>
+                    <div class="window" id="receiver-buffer"></div>
+                </div>
+
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #4CAF50;"></div>
+                        <span>Sent</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #FF9800;"></div>
+                        <span>In Flight</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #2196F3;"></div>
+                        <span>ACKed</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #f44336;"></div>
+                        <span>Timeout</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #9C27B0;"></div>
+                        <span>Received</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #FFC107;"></div>
+                        <span>Buffered</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Animation Area -->
+        <div class="panel">
+            <div class="panel-header">
+                🌐 Packet Transmission
+            </div>
+            <div class="animation-area" id="animation-area"></div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="panel">
+            <div class="panel-header">
+                📊 Statistics
+            </div>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-value" id="packets-sent">0</div>
+                    <div class="stat-label">Packets Sent</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="packets-acked">0</div>
+                    <div class="stat-label">Packets ACKed</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="packets-lost">0</div>
+                    <div class="stat-label">Packets Lost</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="retransmissions">0</div>
+                    <div class="stat-label">Retransmissions</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="packets-delivered">0</div>
+                    <div class="stat-label">Delivered</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="efficiency">100%</div>
+                    <div class="stat-label">Efficiency</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Event Log -->
+        <div class="panel">
+            <div class="panel-header">
+                📝 Event Log
+            </div>
+            <div class="log-container" id="log"></div>
+        </div>
+    </div>
+
+    <!-- Load in order: state must be first, app must be last -->
+    <script src="state.js"></script>
+    <script src="websocket.js"></script>
+    <script src="display.js"></script>
+    <script src="animation.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
